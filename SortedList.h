@@ -3,6 +3,8 @@
 #include <iostream>
 #include <stdexcept>
 
+#include "Person.h"
+
 
 namespace mtm{
     template <typename T>
@@ -12,7 +14,7 @@ namespace mtm{
 
     public:
         Block();
-        Block(const T& data);
+        explicit Block<T>(const T& data);
         Block(const Block& toCopy);
         ~Block() = default;
         bool operator<=(const Block& toCompare) const;
@@ -23,7 +25,7 @@ namespace mtm{
     }
 
     template <typename T>
-    Block<T>::Block(T& data) : data(&data), next(nullptr) {
+    Block<T>::Block(const T& data) : data(&data), next(nullptr) {
     }
 
 
@@ -37,7 +39,7 @@ namespace mtm{
 
 
     template <typename T>
-    bool operator<=(const Block& toCompare) const {
+    bool operator<=(const Block<T>& toCompare) const {
         if ((this->data) <= toCompare.data) {
             return true;
         }
@@ -53,6 +55,9 @@ namespace mtm{
         int Length = 0;
 
     public:
+
+        class ConstIterator;
+
         SortedList();
         ~SortedList();
         SortedList(const SortedList& toCopy);
@@ -61,6 +66,7 @@ namespace mtm{
         int length() const;
         SortedList<T>& operator=(const SortedList& toCopy);
         SortedList<T>& filter(updateFunction);
+
     };
 
     template <typename T>
@@ -85,7 +91,7 @@ namespace mtm{
             head = newBlock;
         }
         else {
-            Block<T>* currentBlock = new Block;
+            Block<T>* currentBlock = new Block<T>(element);
             currentBlock = head;
             while (currentBlock->next != nullptr && *(currentBlock->next->data) <= element) {
                 currentBlock = currentBlock->next;
@@ -97,7 +103,7 @@ namespace mtm{
     }
 
     template <typename T>
-    SortedList& SortedList<T>::operator=(const SortedList& toCopy) {
+    SortedList<T>& SortedList<T>::operator=(const SortedList& toCopy) {
         if (this == &toCopy) {
             return *this;
         }
@@ -161,9 +167,42 @@ namespace mtm{
         return *newList;
     }
 
-    template <class T>
-    class SortedList<T>::ConstIterator {
+    template <typename T>
+    class SortedList<T>::ConstIterator
+    {
+        const Block<T>* current;
+        ConstIterator(const Block<T>* current) : current(current) {}
+
+        ConstIterator& operator++();
+        bool operator!=(const ConstIterator& toCompare) const;
+        const Block<T>& operator*() const;
+        friend class SortedList<T>;
     };
+
+    template <typename T>
+    typename SortedList<T>::ConstIterator& SortedList<T>::ConstIterator::operator++()
+    {
+        if (this->current != nullptr)
+        {
+            throw std::out_of_range("SortedList<T>::ConstIterator::operator++()");
+        }
+        this->current++;
+        return this;
+    }
+
+    template <typename T>
+    bool SortedList<T>::ConstIterator::operator!=(const ConstIterator& toCompare) const
+    {
+        return this->current != toCompare.current;
+    }
+
+    template <typename T>
+    const Block<T>& SortedList<T>::ConstIterator::operator*() const
+    {
+        return *this->current;
+    }
+
+
 }
 
 //member function implementation
