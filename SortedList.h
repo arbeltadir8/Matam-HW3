@@ -3,6 +3,7 @@
 #include <iostream>
 #include <stdexcept>
 
+
 namespace mtm{
     template <typename T>
     class Block {
@@ -11,7 +12,7 @@ namespace mtm{
 
     public:
         Block();
-        Block(T& data);
+        Block(const T& data);
         Block(const Block& toCopy);
         ~Block() = default;
         bool operator<=(const Block& toCompare) const;
@@ -48,16 +49,18 @@ namespace mtm{
 
     template <typename T>
     class SortedList {
-        Block* head;
-        int length = 0;
+        Block<T>* head;
+        int Length = 0;
 
     public:
         SortedList();
         ~SortedList();
+        SortedList(const SortedList& toCopy);
         void insert(const T& element);
         void remove(ConstIterator element);
         int length() const;
         SortedList<T>& operator=(const SortedList& toCopy);
+        SortedList<T>& filter(updateFunction);
     };
 
     template <typename T>
@@ -90,7 +93,7 @@ namespace mtm{
             newBlock->next = currentBlock->next;
             currentBlock->next = newBlock;
         }
-        this.length++;
+        ++this->Length;
     }
 
     template <typename T>
@@ -100,27 +103,62 @@ namespace mtm{
         }
 
         while (head != nullptr) {
-            remove(this->head);
+            Block<T>* toDelete = this->head;
+            head = head->next;
+            delete toDelete;
         }
 
-        this->length = 0;
+        this->Length = 0;
 
-        Block<T>* currentBlock = toCopy.head;
-        while (currentBlock != nullptr) {
-            insert(currentBlock->data);
-            currentBlock = currentBlock->next;
+        Block<T>* currentBlockCopy = toCopy.head;
+        Block<T>* currentBlockPaste = this->head;
+        while (currentBlockCopy != nullptr) {
+            Block<T>* newBlock = new Block<T>(*(currentBlockCopy->data));
+            if (this->head == nullptr) {
+                this->head = newBlock;
+            }
+            else {
+                newBlock->next = nullptr;
+                currentBlockPaste->next = newBlock;
+            }
+            currentBlockPaste = newBlock;
+            currentBlockCopy = currentBlockCopy->next;
+            ++(this->Length);
         }
 
         return *this;
     }
 
+
     template <typename T>
-    void SortedList<T>::remove(ConstIterator element) {
+    SortedList<T>::SortedList(const SortedList& toCopy) : length(toCopy.length) {
+        Block<T>* currentBlock = toCopy.head;
+        while (currentBlock != nullptr) {
+            insert(*(currentBlock->data));
+            currentBlock = currentBlock->next;
+        }
+    }
+
+    template <typename T>
+    void SortedList<T>::remove(ConstIterator it) {
     }
 
     template <typename T>
     int SortedList<T>::length() const {
-        return this->length;
+        return this->Length;
+    }
+
+    template <typename T>
+    SortedList<T>& SortedList<T>::filter(bool (*function)(const T&)) {
+        Block<T>* currentBlock = this->head;
+        SortedList<T> newList;
+        while (currentBlock != nullptr) {
+            if (function(*(currentBlock->data))) {
+                newList.insert(*(currentBlock->data));
+            }
+            currentBlock = currentBlock->next;
+        }
+        return *newList;
     }
 
     template <class T>
