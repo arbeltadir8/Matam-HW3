@@ -37,9 +37,8 @@ namespace mtm{
         this->data = toCopy;
     }
 
-
     template <typename T>
-    bool operator<=(const Block<T>& toCompare) const {
+    bool Block<T>::operator<=(const Block<T>& toCompare) const {
         if ((this->data) <= toCompare.data) {
             return true;
         }
@@ -57,6 +56,8 @@ namespace mtm{
     public:
 
         class ConstIterator;
+        ConstIterator Begin();
+        ConstIterator end();
 
         SortedList();
         ~SortedList();
@@ -137,7 +138,7 @@ namespace mtm{
 
 
     template <typename T>
-    SortedList<T>::SortedList(const SortedList& toCopy) : length(toCopy.length) {
+    SortedList<T>::SortedList(const SortedList& toCopy) : Length(toCopy.length) {
         Block<T>* currentBlock = toCopy.head;
         while (currentBlock != nullptr) {
             insert(*(currentBlock->data));
@@ -168,10 +169,24 @@ namespace mtm{
     }
 
     template <typename T>
+    typename SortedList<T>::ConstIterator SortedList<T>::Begin()
+    {
+        return ConstIterator(this, this->head);
+    }
+
+    template <typename T>
+    typename SortedList<T>::ConstIterator SortedList<T>::end()
+    {
+        return ConstIterator(this, nullptr);
+    }
+
+    template <typename T>
     class SortedList<T>::ConstIterator
     {
+        const SortedList<T> mySortedList;
         const Block<T>* current;
-        ConstIterator(const Block<T>* current) : current(current) {}
+        ConstIterator(const SortedList<T>* myList,const Block<T>* current) : mySortedList(myList)
+        ,current(current) {}
 
         ConstIterator& operator++();
         bool operator!=(const ConstIterator& toCompare) const;
@@ -193,6 +208,7 @@ namespace mtm{
     template <typename T>
     bool SortedList<T>::ConstIterator::operator!=(const ConstIterator& toCompare) const
     {
+        assrt(this->mySortedList == toCompare.mySortedList);
         return this->current != toCompare.current;
     }
 
