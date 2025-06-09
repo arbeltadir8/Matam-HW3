@@ -13,6 +13,7 @@ namespace mtm{
         Block();
         Block(T& data);
         ~Block() = default;
+        bool operator<=(const Block& toCompare) const;
     };
 
     template <typename T>
@@ -23,20 +24,27 @@ namespace mtm{
     Block<T>::Block(T& data) : data(&data), next(nullptr) {
     }
 
+    template<typename T>
+    bool operator<=(const Block& toCompare) const {
+        if(*(this->data) <= toCompare.data) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
 
     template <typename T>
     class SortedList {
         Block* head;
+        int length = 0;
 
     public:
         SortedList();
         ~SortedList();
-        void insert(T& element);
+        void insert(const T& element);
         void remove(ConstIterator element);
-
-        template <class T>
-        class SortedList<T>::ConstIterator {
-        };
+        int length() const;
     };
 
     template <typename T>
@@ -45,24 +53,40 @@ namespace mtm{
 
     template <typename T>
     SortedList<T>::~SortedList() {
-    }
-
-    template <typename T>
-    void SortedList<T>::insert(T& element) {
-        Block* newBlock = new Block;
-        newBlock->data = element;
-        newBlock->next = nullptr;
-        Block* currentBlock = new Block;
-        current block = head;
-        while (currentBlock->next <= nullptr) {
-            currentBlock = currentBlock->next;
+        while (head != nullptr) {
+            Block<T>* temp = head;
+            head = head->next;
+            delete temp;
         }
-        newBlock->next = currentBlock->next;
-        currentBlock->next = newBlock;
     }
 
     template <typename T>
-    void SortredList<T>::remove(ConstIterator element) {
+    void SortedList<T>::insert(const T& element) {
+        Block<T>* newBlock = new Block<T>(element);
+
+        if (head == nullptr || element <= head->data) {
+            newBlock->next = head;
+            head = newBlock;
+        }
+        else {
+            Block<T>* currentBlock = new Block;
+            currentBlock = head;
+            while (currentBlock->next != nullptr && *(currentBlock->next->data) <= element) {
+                currentBlock = currentBlock->next;
+            }
+            newBlock->next = currentBlock->next;
+            currentBlock->next = newBlock;
+        }
+        this.length++;
+    }
+
+    template <typename T>
+    void SortedList<T>::remove(ConstIterator element) {
+    }
+
+    template <typename T>
+    int SortedList<T>::length() const {
+        return this->length;
     }
 
     template <class T>
