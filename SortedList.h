@@ -6,12 +6,13 @@
 namespace mtm{
     template <typename T>
     class Block {
-        T* data;
+        T data;
         Block* next;
 
     public:
         Block();
         Block(T& data);
+        Block(const Block& toCopy);
         ~Block() = default;
         bool operator<=(const Block& toCompare) const;
     };
@@ -24,11 +25,22 @@ namespace mtm{
     Block<T>::Block(T& data) : data(&data), next(nullptr) {
     }
 
-    template<typename T>
+
+    template <typename T>
+    Block<T>::Block(const Block& toCopy) {
+        if (this == &toCopy) {
+            return *this;
+        }
+        this->data = toCopy;
+    }
+
+
+    template <typename T>
     bool operator<=(const Block& toCompare) const {
-        if(*(this->data) <= toCompare.data) {
+        if ((this->data) <= toCompare.data) {
             return true;
-        } else {
+        }
+        else {
             return false;
         }
     }
@@ -45,6 +57,7 @@ namespace mtm{
         void insert(const T& element);
         void remove(ConstIterator element);
         int length() const;
+        SortedList<T>& operator=(const SortedList& toCopy);
     };
 
     template <typename T>
@@ -78,6 +91,27 @@ namespace mtm{
             currentBlock->next = newBlock;
         }
         this.length++;
+    }
+
+    template <typename T>
+    SortedList& SortedList<T>::operator=(const SortedList& toCopy) {
+        if (this == &toCopy) {
+            return *this;
+        }
+
+        while (head != nullptr) {
+            remove(this->head);
+        }
+
+        this->length = 0;
+
+        Block<T>* currentBlock = toCopy.head;
+        while (currentBlock != nullptr) {
+            insert(currentBlock->data);
+            currentBlock = currentBlock->next;
+        }
+
+        return *this;
     }
 
     template <typename T>
