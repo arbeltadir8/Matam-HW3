@@ -2,9 +2,6 @@
 
 #include <stdexcept>
 
-#include "Person.h"
-
-
 namespace mtm{
     /*
      *
@@ -37,14 +34,17 @@ namespace mtm{
      *
      */
         class Block {
+
+        public:
+
             T data;
             Block* next;
             Block* prev;
 
-        public:
             Block();
             Block(const T& data);
             Block(const Block& toCopy);
+            Block(const Block* toCopy);
             ~Block() = default;
             bool operator<=(const Block& toCompare) const;
         };
@@ -58,13 +58,13 @@ namespace mtm{
 
 
 
-        Block<T>* head;
+        Block* head;
         int Length = 0;
 
     public:
         class ConstIterator;
-        ConstIterator Begin();
-        ConstIterator end();
+        ConstIterator begin() const;
+        ConstIterator end() const;
 
         SortedList();
         ~SortedList();
@@ -91,20 +91,32 @@ namespace mtm{
     }
 
     template <class T>
-    SortedList<T>::Block::Block(const T& data) : data(&data), next(nullptr), prev(nullptr) {
+    SortedList<T>::Block::Block(const T& data) : data(data), next(nullptr), prev(nullptr) {
     }
 
 
     template <class T>
     SortedList<T>::Block::Block(const Block& toCopy) {
         if (this == &toCopy) {
-            return *this;
+            return;
         }
-        this->data = toCopy;
+        this->data = toCopy.data;
+        this->next = toCopy.next;
+        this->prev = toCopy.prev;
     }
 
     template <class T>
-    bool SortedList<T>::Block::operator<=(const Block<T>& toCompare) const {
+    SortedList<T>::Block::Block(const Block* toCopy) {
+        if (this == toCopy) {
+            return;
+        }
+        this->data = toCopy->data;
+        this->next = toCopy->next;
+        this->prev = toCopy->prev;
+    }
+
+    template <class T>
+    bool SortedList<T>::Block::operator<=(const Block& toCompare) const {
         if ((this->data) <= toCompare.data) {
             return true;
         }
@@ -139,35 +151,48 @@ namespace mtm{
 
     template <class T>
     void SortedList<T>::insert(const T& element) {
-        Block* newBlock = new Block<T>(element);
+        Block* newBlock = new Block(element);
 
-        if (head == nullptr || head->data <= element) {
-            newBlock->next = head;
-            head->prev = newBlock;
-            newBlock->prev = nullptr;
+        if (head == nullptr) {
             head = newBlock;
+            newBlock->prev = nullptr;
+            newBlock->next = nullptr;
+            return;
         }
-        else {
-            ConstIterator it = Begin();
-            while (*it->next != nullptr && element <= *it)
-            {
-                ++it;
-            }
-            if (!(*it <= element))
-            {
-                *it.prev->next = newBlock;
-                newBlock->prev = *it.prev;
-                *it.prev = newBlock;
-                newBlock->next = (*it);
-            }
-            else
-            {
-                newBlock->next = nullptr;
-                newBlock->prev = *it;
-                *it.next = newBlock;
-            }
+        ConstIterator it = begin();
+        while (it.current->next != nullptr && element <= *it)
+        {
+            ++it;
         }
-        ++this->Length;
+        if (it.current->prev == nullptr)
+        {
+            head = newBlock;
+            newBlock->prev = nullptr;
+            newBlock->next = nullptr;
+            return;
+        }
+        if (!(*it <= element))
+        {
+            Block* temp = new Block(it.current);
+            it.current->next->prev = temp;
+            it.current->prev->next = temp;
+            delete it.current;
+            temp->prev->next = newBlock;
+            newBlock->prev = temp->prev;
+            temp->prev = newBlock;
+            newBlock->next = temp;
+        }
+        else
+        {
+            Block* temp = new Block(it.current);
+            it.current->next->prev = temp;
+            it.current->prev->next = temp;
+            delete it.current;
+            newBlock->next = nullptr;
+            newBlock->prev = temp;
+            temp->next = newBlock;
+        }
+    Length++;
     }
 
     template <class T>
@@ -187,7 +212,7 @@ namespace mtm{
         Block* currentBlockCopy = toCopy.head;
         Block* currentBlockPaste = this->head;
         while (currentBlockCopy != nullptr) {
-            Block* newBlock = new Block<T>(*(currentBlockCopy->data));
+            Block* newBlock = new Block(currentBlockCopy->data);
             if (this->head == nullptr) {
                 this->head = newBlock;
             }
@@ -205,11 +230,10 @@ namespace mtm{
 
 
     template <class T>
-    SortedList<T>::SortedList(const SortedList& toCopy) : Length(toCopy.length) {
-        Block* currentBlock = toCopy.head;
-        while (currentBlock != nullptr) {
-            insert(*(currentBlock->data));
-            currentBlock = currentBlock->next;
+    SortedList<T>::SortedList(const SortedList& toCopy) : Length(toCopy.Length) {
+        for (T t : toCopy)
+        {
+            this->insert(t);
         }
     }
 
@@ -219,15 +243,15 @@ namespace mtm{
             head = head->next;
             delete element.current;
         }
-        else if (*element.next == nullptr)
+        else if (element.current->next == nullptr)
         {
-            *element.prev->next = nullptr;
+            element.current->prev->next = nullptr;
             delete element.current;
         }
         else {
 
-            *element.prev->next = *element.next;
-            *element.next->prev = *element.prev;
+            element.current->prev->next = element.current->next;
+            element.current->next->prev = element.current->prev;
             delete element.current;
         }
         Length--;
@@ -280,53 +304,54 @@ namespace mtm{
 
     template <class T>
     class SortedList<T>::ConstIterator {
+        friend class SortedList;
         const SortedList<T>* mySortedList;
-        const Block<T>* current;
+        const Block* current;
 
-        ConstIterator(const SortedList<T>* myList, Block<T>* current);
+        ConstIterator(const SortedList* myList, const Block* current);
 
+    public:
         ConstIterator& operator++();
         bool operator!=(const ConstIterator& toCompare) const;
-        const Block<T>& operator*() const;
-        friend class SortedList;
+        const T& operator*() const;
     };
 
     template <class T>
     SortedList<T>::ConstIterator::ConstIterator(const SortedList* myList,
-                                                const Block<T>* current) : mySortedList(myList),current(current)
+                                                const Block* current) : mySortedList(myList),current(current)
     {
 
     }
 
 
     template <class T>
-    class SortedList<T>::ConstIterator SortedList<T>::Begin() {
+    class SortedList<T>::ConstIterator SortedList<T>::begin() const{
         return ConstIterator(this, this->head);
     }
 
     template <class T>
-    class SortedList<T>::ConstIterator SortedList<T>::end() {
+    class SortedList<T>::ConstIterator SortedList<T>::end() const{
         return ConstIterator(this, nullptr);
     }
 
     template <class T>
-    class SortedList<T>::ConstIterator& SortedList<T>::ConstIterator::operator++() {
+    typename SortedList<T>::ConstIterator& SortedList<T>::ConstIterator::operator++() {
         if (this->current != nullptr) {
             throw std::out_of_range("SortedList<T>::ConstIterator::operator++()");
         }
         this->current++;
-        return this;
+        return *this;
     }
 
     template <class T>
     bool SortedList<T>::ConstIterator::operator!=(const ConstIterator& toCompare) const {
-        assrt(this->mySortedList == toCompare.mySortedList);
+        if (toCompare.mySortedList != mySortedList) return false;
         return this->current != toCompare.current;
     }
 
     template <class T>
-    const SortedList<T>::Block& SortedList<T>::ConstIterator::operator*() const {
-        return *this->current;
+    const T& SortedList<T>::ConstIterator::operator*() const {
+        return this->current->data;
     }
 }
 
