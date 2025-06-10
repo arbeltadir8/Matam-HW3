@@ -47,6 +47,23 @@ namespace mtm{
         }
     }
 
+    /*
+     *
+     *
+     *
+     *
+     *
+     *
+     * SortedList Class implementation
+     *
+     *
+     *
+     *
+     *
+     *
+     *
+     *
+     */
 
     template <typename T>
     class SortedList {
@@ -146,6 +163,18 @@ namespace mtm{
 
     template <typename T>
     void SortedList<T>::remove(ConstIterator it) {
+        if (this->head == it.current) {
+            head = head->next;
+        }
+        else {
+            Block<T>* tempBlock = head;
+            while (tempBlock != nullptr && tempBlock->next != it.current) {
+                tempBlock = tempBlock->next;
+            }
+            tempBlock->next = it.current->next;
+            delete it.current;
+        }
+        Length--;
     }
 
     template <typename T>
@@ -183,7 +212,7 @@ namespace mtm{
 
 
 
-
+        ConstIterator Class implementation
 
 
 
