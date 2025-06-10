@@ -54,7 +54,6 @@ namespace mtm{
         int Length = 0;
 
     public:
-
         class ConstIterator;
         ConstIterator Begin();
         ConstIterator end();
@@ -66,8 +65,8 @@ namespace mtm{
         void remove(ConstIterator element);
         int length() const;
         SortedList<T>& operator=(const SortedList& toCopy);
-        SortedList<T>& filter(updateFunction);
-
+        SortedList<T> filter(bool (*function)(const T&));
+        SortedList<T> apply(T (*function)(const T&));
     };
 
     template <typename T>
@@ -92,8 +91,7 @@ namespace mtm{
             head = newBlock;
         }
         else {
-            Block<T>* currentBlock = new Block<T>(element);
-            currentBlock = head;
+            Block<T>* currentBlock = this->head;
             while (currentBlock->next != nullptr && *(currentBlock->next->data) <= element) {
                 currentBlock = currentBlock->next;
             }
@@ -156,7 +154,7 @@ namespace mtm{
     }
 
     template <typename T>
-    SortedList<T>& SortedList<T>::filter(bool (*function)(const T&)) {
+    SortedList<T> SortedList<T>::filter(bool (*function)(const T&)) {
         Block<T>* currentBlock = this->head;
         SortedList<T> newList;
         while (currentBlock != nullptr) {
@@ -169,24 +167,38 @@ namespace mtm{
     }
 
     template <typename T>
-    typename SortedList<T>::ConstIterator SortedList<T>::Begin()
-    {
-        return ConstIterator(this, this->head);
+    SortedList<T> SortedList<T>::apply(T (*function)(const T&)) {
+        Block<T>* currentBlock = this->head;
+        SortedList<T> newList;
+        while (currentBlock != nullptr) {
+            newList.insert(function(*(currentBlock->data)));
+            currentBlock = currentBlock->next;
+        }
+        return newList;
     }
 
-    template <typename T>
-    typename SortedList<T>::ConstIterator SortedList<T>::end()
-    {
-        return ConstIterator(this, nullptr);
-    }
+
+    /*
+
+
+
+
+
+
+
+
+
+
+
+
+    */
 
     template <typename T>
-    class SortedList<T>::ConstIterator
-    {
-        const SortedList<T> mySortedList;
+    class SortedList<T>::ConstIterator {
+        const SortedList<T>* mySortedList;
         const Block<T>* current;
-        ConstIterator(const SortedList<T>* myList,const Block<T>* current) : mySortedList(myList)
-        ,current(current) {}
+
+        ConstIterator(const SortedList<T>* myList, const Block<T>* current);
 
         ConstIterator& operator++();
         bool operator!=(const ConstIterator& toCompare) const;
@@ -195,10 +207,25 @@ namespace mtm{
     };
 
     template <typename T>
-    typename SortedList<T>::ConstIterator& SortedList<T>::ConstIterator::operator++()
-    {
-        if (this->current != nullptr)
-        {
+    SortedList<T>::ConstIterator::ConstIterator(const SortedList<T>* myList,
+                                                const Block<T>* current) : mySortedList(myList),
+        current(current) {
+    }
+
+
+    template <typename T>
+    typename SortedList<T>::ConstIterator SortedList<T>::Begin() {
+        return ConstIterator(this, this->head);
+    }
+
+    template <typename T>
+    typename SortedList<T>::ConstIterator SortedList<T>::end() {
+        return ConstIterator(this, nullptr);
+    }
+
+    template <typename T>
+    typename SortedList<T>::ConstIterator& SortedList<T>::ConstIterator::operator++() {
+        if (this->current != nullptr) {
             throw std::out_of_range("SortedList<T>::ConstIterator::operator++()");
         }
         this->current++;
@@ -206,19 +233,15 @@ namespace mtm{
     }
 
     template <typename T>
-    bool SortedList<T>::ConstIterator::operator!=(const ConstIterator& toCompare) const
-    {
+    bool SortedList<T>::ConstIterator::operator!=(const ConstIterator& toCompare) const {
         assrt(this->mySortedList == toCompare.mySortedList);
         return this->current != toCompare.current;
     }
 
     template <typename T>
-    const Block<T>& SortedList<T>::ConstIterator::operator*() const
-    {
+    const Block<T>& SortedList<T>::ConstIterator::operator*() const {
         return *this->current;
     }
-
-
 }
 
 //member function implementation
