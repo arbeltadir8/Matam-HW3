@@ -114,7 +114,15 @@ namespace mtm{
     }
 
 
-    //SortedList
+    /*
+     *
+     *
+     *
+     *SortedList Implementation
+     *
+     *
+     *
+     */
 
     template <class T>
     SortedList<T>::SortedList() : head(nullptr) {
@@ -246,11 +254,10 @@ namespace mtm{
 
     template <class T>
     SortedList<T> SortedList<T>::apply(T (*function)(const T&)) {
-        Block* currentBlock = this->head;
         SortedList<T> newList;
-        while (currentBlock != nullptr) {
-            newList.insert(function(*(currentBlock->data)));
-            currentBlock = currentBlock->next;
+        for (Block b : this)
+        {
+            newList.insert(function(b->data));
         }
         return newList;
     }
