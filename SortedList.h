@@ -68,6 +68,8 @@ namespace mtm{
         Block<T>* head;
         int Length = 0;
 
+        void DeleteAllBlocks();
+
     public:
         class ConstIterator;
         ConstIterator begin() const;
@@ -86,7 +88,18 @@ namespace mtm{
 
 
 
-    //Block
+    /*
+     *
+     *
+     *
+     *
+     *
+     *Block funcs
+     *
+     *
+     *
+     */
+
     template <class T>
     Block<T>::Block() : data(nullptr), next(nullptr) {
     }
@@ -140,12 +153,20 @@ namespace mtm{
     }
 
     template <class T>
-    SortedList<T>::~SortedList() {
-        while (head != nullptr) {
-            Block<T>* temp = head;
-            head = head->next;
+    void SortedList<T>::DeleteAllBlocks()
+    {
+        auto it = begin();
+        while (it != end())
+        {
+            const Block<T>* temp = it.current;
+            ++it;
             delete temp;
         }
+    }
+
+    template <class T>
+    SortedList<T>::~SortedList() {
+        DeleteAllBlocks();
     }
 
     template <class T>
@@ -178,28 +199,13 @@ namespace mtm{
             return *this;
         }
 
-        while (head != nullptr) {
-            Block<T>* toDelete = this->head;
-            head = head->next;
-            delete toDelete;
-        }
+        DeleteAllBlocks();
 
         this->Length = 0;
 
-        Block<T>* currentBlockCopy = toCopy.head;
-        Block<T>* currentBlockPaste = this->head;
-        while (currentBlockCopy != nullptr) {
-            Block<T>* newBlock = new Block<T>(currentBlockCopy->data);
-            if (this->head == nullptr) {
-                this->head = newBlock;
-            }
-            else {
-                newBlock->next = nullptr;
-                currentBlockPaste->next = newBlock;
-            }
-            currentBlockPaste = newBlock;
-            currentBlockCopy = currentBlockCopy->next;
-            ++(this->Length);
+        for (const T t : toCopy)
+        {
+            insert(t);
         }
 
         return *this;
