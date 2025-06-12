@@ -5,7 +5,7 @@
 #include <stdexcept>
 
 
-TaskManager::TaskManager() {
+TaskManager::TaskManager() : persons(0) {
 }
 
 bool TaskManager::addWorker(const Person& newWorker) {
@@ -28,7 +28,7 @@ void TaskManager::assignTask(const string& personName, const Task& task) {
     if (persons < 10) {
         Person newWorker(personName);
         addWorker(newWorker);
-        workers[persons].assignTask(task);
+        workers[persons-1].assignTask(task);
     }
     else {
         throw std::runtime_error("TaskManager::assignTask");
