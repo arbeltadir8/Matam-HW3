@@ -8,6 +8,8 @@
  * @brief Class managing tasks assigned to multiple persons.
  */
 class TaskManager {
+ friend SortedList;
+
 private:
  /**
   * @brief Maximum number of persons the TaskManager can handle.

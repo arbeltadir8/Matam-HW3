@@ -1,6 +1,7 @@
 
 
 #include "TaskManager.h"
+#include "Task.h"
 #include <stdexcept>
 
 
@@ -17,7 +18,7 @@ bool TaskManager::addWorker(const Person& newWorker) {
 }
 
 void TaskManager::assignTask(const string& personName, const Task& task) {
-    for (int i = 0; i < 10; i++) {
+    for (int i = 0; i < persons; i++) {
         if (workers[i].getName() == personName) {
             workers[i].assignTask(task);
             return;
@@ -35,7 +36,7 @@ void TaskManager::assignTask(const string& personName, const Task& task) {
 }
 
 void TaskManager::completeTask(const string& personName) {
-    for (int i = 0; i < 10; i++) {
+    for (int i = 0; i < persons; i++) {
         if (workers[i].getName() == personName) {
             try {
                 workers[i].completeTask();
@@ -48,12 +49,27 @@ void TaskManager::completeTask(const string& personName) {
 }
 
 void TaskManager::bumpPriorityByType(TaskType type, int priority) {
-    if(priority <= 0) {
-        return ;
+    if (priority <= 0) {
+        return;
     }
 
     string taskType = taskTypeToString(type);
-    for(int i = 0 ; i < 10 ; i++) {
-        
+    for (int i = 0; i < 10; i++) {
+        const SortedList<Task> workerTasks = workers[i].getTasks();
+        SortedList<Task> newTasks;
+
+
+        for (const Task& task : workerTasks) {
+            if (task.getType() == type) {
+                Task newTask(task.getPriority() + priority, task.getType(),
+                             task.getDescription());
+                newTask.setId(task.getId());
+                newTasks.insert(newTask);
+            }
+            else {
+                newTasks.insert(task);
+            }
+        }
+        workers[i].setTasks(newTasks);
     }
 }
