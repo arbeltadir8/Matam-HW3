@@ -163,6 +163,10 @@ namespace mtm{
 
     template <typename T>
     void SortedList<T>::remove(ConstIterator it) {
+        if (it.current == nullptr) {
+            return;
+        }
+
         if (this->head == it.current) {
             head = head->next;
         }
