@@ -73,3 +73,51 @@ void TaskManager::bumpPriorityByType(TaskType type, int priority) {
         workers[i].setTasks(newTasks);
     }
 }
+
+void TaskManager::printAllEmployees() const
+{
+    for (Person worker : workers)
+    {
+        std::cout << "Person: ", worker.getName() << std::endl;
+        for (Task task : worker.getTasks())
+        {
+            std::cout << task << std::endl;
+        }
+        std::cout << std::endl;
+    }
+}
+
+void TaskManager::printAllTasks() const
+{
+    SortedList<Task> temp;
+    for (Person worker : workers)
+    {
+        for (Task task : worker.getTasks())
+        {
+            temp.insert(task);
+        }
+    }
+    for (Task task : temp)
+    {
+        std::cout << task << std::endl;
+    }
+}
+
+
+void TaskManager::printTasksByType(TaskType type) const
+{
+    SortedList<Task> temp;
+    for (Person worker : workers)
+    {
+        for (Task task : worker.getTasks())
+        {
+            if (task.getType() == type)
+                temp.insert(task);
+        }
+    }
+    for (Task task : temp)
+    {
+        std::cout << task << std::endl;
+    }
+}
+

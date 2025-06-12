@@ -150,7 +150,7 @@ namespace mtm{
     void SortedList<T>::DeleteAllBlocks() {
         auto it = begin();
         while (it != end()) {
-            Block<T>* temp = it.current;
+            const Block<T>* temp = it.current;
             ++it;
             delete temp;
         }
@@ -208,7 +208,7 @@ namespace mtm{
 
     template <class T>
     void SortedList<T>::remove(ConstIterator it) {
-        if (head == nullptr || it.curremt == nullptr) {
+        if (head == nullptr || it.current == nullptr) {
             return;
         }
         if (this->head == it.current) {
