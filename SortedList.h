@@ -3,8 +3,6 @@
 #include <stdexcept>
 
 namespace mtm{
-
-
     template <class T>
     class SortedList;
 
@@ -25,9 +23,8 @@ namespace mtm{
      *
      *
      */
-    template<class T>
-     class Block {
-
+    template <class T>
+    class Block {
         friend class SortedList<T>;
 
     public:
@@ -41,8 +38,6 @@ namespace mtm{
         ~Block() = default;
         bool operator<=(const Block& toCompare) const;
     };
-
-
 
 
     /*
@@ -85,7 +80,6 @@ namespace mtm{
         SortedList<T> filter(bool (*function)(const T&)) const;
         SortedList<T> apply(T (*function)(const T&));
     };
-
 
 
     /*
@@ -153,12 +147,10 @@ namespace mtm{
     }
 
     template <class T>
-    void SortedList<T>::DeleteAllBlocks()
-    {
+    void SortedList<T>::DeleteAllBlocks() {
         auto it = begin();
-        while (it != end())
-        {
-            const Block<T>* temp = it.current;
+        while (it != end()) {
+            Block<T>* temp = it.current;
             ++it;
             delete temp;
         }
@@ -173,26 +165,22 @@ namespace mtm{
     void SortedList<T>::insert(const T& element) {
         Block<T>* newBlock = new Block<T>(element);
 
-        if (head == nullptr || !(element <= head->data)) {
+        if (head == nullptr || !(head->data > element)) {
+            newBlock->next = head;
             head = newBlock;
-            newBlock->next = nullptr;
             Length++;
             return;
         }
         Block<T>* temp = head;
-        while (temp->next != nullptr)
-        {
-            if (!(newBlock <= temp->next))
-            {
-                newBlock->next = temp->next;
-                temp->next = newBlock;
-                Length++;
-                return;
-            }
+        while (temp->next != nullptr && temp->next->data > element) {
+            temp = temp->next;
         }
+
+        newBlock->next = temp->next;
         temp->next = newBlock;
         Length++;
     }
+
     template <class T>
     SortedList<T>& SortedList<T>::operator=(const SortedList& toCopy) {
         if (this == &toCopy) {
@@ -203,8 +191,7 @@ namespace mtm{
 
         this->Length = 0;
 
-        for (const T t : toCopy)
-        {
+        for (const T t : toCopy) {
             insert(t);
         }
 
@@ -214,14 +201,16 @@ namespace mtm{
 
     template <class T>
     SortedList<T>::SortedList(const SortedList& toCopy) : Length(toCopy.Length) {
-        for (T t : toCopy)
-        {
+        for (T t : toCopy) {
             this->insert(t);
         }
     }
 
     template <class T>
     void SortedList<T>::remove(ConstIterator it) {
+        if (head == nullptr || it.curremt == nullptr) {
+            return;
+        }
         if (this->head == it.current) {
             head = head->next;
             delete it.current;
@@ -231,8 +220,10 @@ namespace mtm{
             while (tempBlock != nullptr && tempBlock->next != it.current) {
                 tempBlock = tempBlock->next;
             }
-            tempBlock->next = it.current->next;
-            delete it.current;
+            if (tempBlock != nullptr) {
+                tempBlock->next = it.current->next;
+                delete it.current;
+            }
         }
         Length--;
     }
@@ -243,13 +234,11 @@ namespace mtm{
     }
 
     template <class T>
-    SortedList<T> SortedList<T>::filter(bool (*function)(const T&)) const
-    {
+    SortedList<T> SortedList<T>::filter(bool (*function)(const T&)) const {
         SortedList newList;
-        for (Block<T> b : this)
-        {
-            if (function(b))
-                newList.insert(b.Data);
+        for (const T& element : *this) {
+            if (function(element))
+                newList.insert(element);
         }
         return newList;
     }
@@ -258,9 +247,8 @@ namespace mtm{
     template <class T>
     SortedList<T> SortedList<T>::apply(T (*function)(const T&)) {
         SortedList<T> newList;
-        for (Block<T> b : this)
-        {
-            newList.insert(function(b->data));
+        for (const T& element : *this) {
+            newList.insert(function(element));
         }
         return newList;
     }
@@ -297,34 +285,35 @@ namespace mtm{
 
     template <class T>
     SortedList<T>::ConstIterator::ConstIterator(const SortedList* myList,
-                                                const Block<T>* current) : mySortedList(myList),current(current)
-    {
-
+                                                const Block<T>* current) : mySortedList(myList),
+        current(current) {
     }
 
 
     template <class T>
-    class SortedList<T>::ConstIterator SortedList<T>::begin() const{
+    typename SortedList<T>::ConstIterator SortedList<T>::begin() const {
         return ConstIterator(this, this->head);
     }
 
     template <class T>
-    class SortedList<T>::ConstIterator SortedList<T>::end() const{
+    typename SortedList<T>::ConstIterator SortedList<T>::end() const {
         return ConstIterator(this, nullptr);
     }
 
     template <class T>
     typename SortedList<T>::ConstIterator& SortedList<T>::ConstIterator::operator++() {
-        if (this->current != nullptr) {
+        if (this->current == nullptr) {
             throw std::out_of_range("SortedList<T>::ConstIterator::operator++()");
         }
-        this->current++;
+        this->current = this->current->next;
         return *this;
     }
 
     template <class T>
     bool SortedList<T>::ConstIterator::operator!=(const ConstIterator& toCompare) const {
-        if (toCompare.mySortedList != mySortedList) return false;
+        if (toCompare.mySortedList != mySortedList) {
+            return false;
+        }
         return this->current != toCompare.current;
     }
 
@@ -333,48 +322,3 @@ namespace mtm{
         return this->current->data;
     }
 }
-
-//member function implementation
-
-
-/**
- *
- * the class should support the following public interface:
- * if needed, use =defualt / =delete
- *
- * constructors and destructor:
- * 1. SortedList() - creates an empty list.
- * 2. copy constructor
- * 3. operator= - assignment operator
- * 4. ~SortedList() - destructor
- *
- * iterator:
- * 5. class ConstIterator;
- * 6. begin method
- * 7. end method
- *
- * functions:
- * 8. insert - inserts a new element to the list
- * 9. remove - removes an element from the list
- * 10. length - returns the number of elements in the list
- * 11. filter - returns a new list with elements that satisfy a given condition
- * 12. apply - returns a new list with elements that were modified by an operation
- */
-
-
-/**
- * the class should support the following public interface:
- * if needed, use =defualt / =delete
- *
- * constructors and destructor:
- * 1. a ctor(or ctors) your implementation needs
- * 2. copy constructor
- * 3. operator= - assignment operator
- * 4. ~ConstIterator() - destructor
- *
- * operators:
- * 5. operator* - returns the element the iterator points to
- * 6. operator++ - advances the iterator to the next element
- * 7. operator!= - returns true if the iterator points to a different element
- *
- */
