@@ -8,7 +8,6 @@
  * @brief Class managing tasks assigned to multiple persons.
  */
 class TaskManager {
- friend SortedList;
 
 private:
  /**

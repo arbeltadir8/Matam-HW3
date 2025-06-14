@@ -77,8 +77,10 @@ namespace mtm{
         void remove(ConstIterator element);
         int length() const;
         SortedList<T>& operator=(const SortedList& toCopy);
-        SortedList<T> filter(bool (*function)(const T&)) const;
-        SortedList<T> apply(T (*function)(const T&));
+        template <class Filter>
+        SortedList<T> filter(Filter f) const;
+        template<class Modify>
+        SortedList<T> apply(Modify m) const;
     };
 
 
@@ -234,10 +236,11 @@ namespace mtm{
     }
 
     template <class T>
-    SortedList<T> SortedList<T>::filter(bool (*function)(const T&)) const {
+    template <class Filter>
+    SortedList<T> SortedList<T>::filter(Filter f) const {
         SortedList newList;
         for (const T& element : *this) {
-            if (function(element))
+            if (f(element))
                 newList.insert(element);
         }
         return newList;
@@ -245,10 +248,11 @@ namespace mtm{
 
 
     template <class T>
-    SortedList<T> SortedList<T>::apply(T (*function)(const T&)) {
+    template <class Modify>
+    SortedList<T> SortedList<T>::apply(Modify m) const{
         SortedList<T> newList;
         for (const T& element : *this) {
-            newList.insert(function(element));
+            newList.insert(m(element));
         }
         return newList;
     }

@@ -49,6 +49,17 @@ void TaskManager::completeTask(const string& personName) {
 }
 
 void TaskManager::bumpPriorityByType(TaskType type, int priority) {
+    for (Person worker : workers)
+    {
+        worker.setTasks(worker.getTasks()
+            .apply(
+                [type, priority](const Task& task) {if (task.getType() == type)
+                    return Task(task.getPriority() + priority, task.getType(), task.getDescription());
+                    else return task;}
+            ));
+    }
+
+    /*
     if (priority <= 0) {
         return;
     }
@@ -72,18 +83,14 @@ void TaskManager::bumpPriorityByType(TaskType type, int priority) {
         }
         workers[i].setTasks(newTasks);
     }
+    */
 }
 
 void TaskManager::printAllEmployees() const
 {
     for (Person worker : workers)
     {
-        std::cout << "Person: ", worker.getName() << std::endl;
-        for (Task task : worker.getTasks())
-        {
-            std::cout << task << std::endl;
-        }
-        std::cout << std::endl;
+        std::cout << worker;
     }
 }
 
@@ -109,10 +116,9 @@ void TaskManager::printTasksByType(TaskType type) const
     SortedList<Task> temp;
     for (Person worker : workers)
     {
-        for (Task task : worker.getTasks())
+        for (Task task : worker.getTasks().apply([type] (const Task& task) {return task.getType() == type;}))
         {
-            if (task.getType() == type)
-                temp.insert(task);
+            temp.insert(task);
         }
     }
     for (Task task : temp)
