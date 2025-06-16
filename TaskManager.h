@@ -17,6 +17,7 @@ private:
 
  int persons;
  Person workers[MAX_PERSONS];
+ int task_counter;
 
 
  bool addWorker(const Person& worker);

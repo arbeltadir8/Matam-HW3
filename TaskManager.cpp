@@ -5,7 +5,7 @@
 #include <stdexcept>
 
 
-TaskManager::TaskManager() : persons(0) {
+TaskManager::TaskManager() : persons(0), task_counter(0) {
 }
 
 bool TaskManager::addWorker(const Person& newWorker) {
@@ -18,10 +18,14 @@ bool TaskManager::addWorker(const Person& newWorker) {
 }
 
 void TaskManager::assignTask(const string& personName, const Task& task) {
+
+    //give task an id
+    Task tempTask(task);
+    tempTask.setId(task_counter++);
+
     for (int i = 0; i < persons; i++) {
         if (workers[i].getName() == personName) {
-            task.setId(workers[i].getTasks().length());
-            workers[i].assignTask(task);
+            workers[i].assignTask(tempTask);
             return;
         }
     }
@@ -29,7 +33,7 @@ void TaskManager::assignTask(const string& personName, const Task& task) {
     if (persons < 10) {
         Person newWorker(personName);
         addWorker(newWorker);
-        workers[persons-1].assignTask(task);
+        workers[persons-1].assignTask(tempTask);
     }
     else {
         throw std::runtime_error("TaskManager::assignTask");
@@ -54,9 +58,15 @@ void TaskManager::bumpPriorityByType(TaskType type, int priority) {
     {
         worker.setTasks(worker.getTasks()
             .apply(
-                [type, priority](const Task& task) {if (task.getType() == type)
-                    return Task(task.getPriority() + priority, task.getType(), task.getDescription());
-                    else return task;}
+                [type, priority](const Task& task) {
+                    if (task.getType() == type)
+                    {
+                        Task temp_task(task.getPriority() + priority, task.getType(), task.getDescription());
+                        temp_task.setId(task.getId());
+                        return temp_task;
+                    }
+                    else return task;
+        }
             ));
     }
 
@@ -92,6 +102,7 @@ void TaskManager::printAllEmployees() const
     for (int i = 0; i < persons; i++)
     {
         std::cout << workers[i];
+        std::cout << std::endl;
     }
 }
 
