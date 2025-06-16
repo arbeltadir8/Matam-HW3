@@ -149,9 +149,18 @@ namespace mtm{
     }
 
     template <class T>
+    SortedList<T>::SortedList(const SortedList& toCopy) : head(nullptr), Length(0) {
+        for (T t : toCopy) {
+            this->insert(t);
+        }
+    }
+
+    template <class T>
     void SortedList<T>::DeleteAllBlocks() {
         auto it = begin();
-        while (it != end()) {
+        const ConstIterator end = this->end();
+        this->head = nullptr;
+        while (it != end) {
             const Block<T>* temp = it.current;
             ++it;
             delete temp;
@@ -198,14 +207,6 @@ namespace mtm{
         }
 
         return *this;
-    }
-
-
-    template <class T>
-    SortedList<T>::SortedList(const SortedList& toCopy) : Length(toCopy.Length) {
-        for (T t : toCopy) {
-            this->insert(t);
-        }
     }
 
     template <class T>
