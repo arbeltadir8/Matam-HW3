@@ -27,10 +27,10 @@ namespace mtm{
     class Block {
         friend class SortedList<T>;
 
-    public:
         T data;
         Block* next;
 
+    public:
         Block();
         Block(const T& data);
         Block(const Block& toCopy);
@@ -79,7 +79,7 @@ namespace mtm{
         SortedList<T>& operator=(const SortedList& toCopy);
         template <class Filter>
         SortedList<T> filter(Filter f) const;
-        template<class Modify>
+        template <class Modify>
         SortedList<T> apply(Modify m) const;
     };
 
@@ -97,7 +97,7 @@ namespace mtm{
      */
 
     template <class T>
-    Block<T>::Block() : data(nullptr), next(nullptr) {
+    Block<T>::Block() : data(T()), next(nullptr) {
     }
 
     template <class T>
@@ -157,19 +157,21 @@ namespace mtm{
 
     template <class T>
     void SortedList<T>::DeleteAllBlocks() {
-        auto it = begin();
-        const ConstIterator end = this->end();
-        this->head = nullptr;
-        while (it != end) {
-            const Block<T>* temp = it.current;
-            ++it;
-            delete temp;
+        Block<T>* current = this->head;
+        while (current != nullptr) {
+            Block<T>* next = current->next;
+            delete current;
+            current = next;
         }
+        this->head = nullptr;
+        this->Length = 0;
     }
 
     template <class T>
     SortedList<T>::~SortedList() {
         DeleteAllBlocks();
+        this->head = nullptr;
+        this->Length = 0;
     }
 
     template <class T>
@@ -198,13 +200,17 @@ namespace mtm{
             return *this;
         }
 
-        DeleteAllBlocks();
-
-        this->Length = 0;
-
-        for (const T t : toCopy) {
-            insert(t);
+        SortedList<T> temp;
+        for (const T& t : toCopy) {
+            temp.insert(t);
         }
+
+        DeleteAllBlocks();
+        this->head = temp.head;
+        this->Length = temp.Length;
+
+        temp.head = nullptr;
+        temp.Length = 0;
 
         return *this;
     }
@@ -250,7 +256,7 @@ namespace mtm{
 
     template <class T>
     template <class Modify>
-    SortedList<T> SortedList<T>::apply(Modify m) const{
+    SortedList<T> SortedList<T>::apply(Modify m) const {
         SortedList<T> newList;
         for (const T& element : *this) {
             newList.insert(m(element));
