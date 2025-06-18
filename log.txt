@@ -1,155 +1,354 @@
-commit 7f146aff86d17ca2f7ed69b0ef4398f3902a0ee1 (HEAD -> TaskManager, origin/TaskManager)
-Author: arbeltadir8 <arbeltadir@gmail.com>
-Date:   Tue Jun 17 19:33:57 2025 +0300
-
-    add dry part
-
-commit 42d1a52c4f98b5e9e24befa41885bb69235b163e
-Author: arbeltadir8 <arbeltadir@gmail.com>
-Date:   Tue Jun 17 19:28:16 2025 +0300
-
-    romved untracked files
-
-commit c42aaab39e9a55054ef41c16ef36cb23e31fc516
-Author: arbeltadir8 <arbeltadir@gmail.com>
-Date:   Tue Jun 17 18:55:11 2025 +0300
-
-    fix operator=
-
-commit aab02c2939fef2f1a7650410b4ff45d7f692d456
-Author: arbeltadir8 <arbeltadir@gmail.com>
-Date:   Tue Jun 17 18:42:13 2025 +0300
-
-    add gitignore
-
-commit 1eeaf9d9f305b88165949015567aa2b26d0132d3
-Author: Roie Engelstein <roiee@campus.technion.ac.il>
-Date:   Mon Jun 16 19:26:59 2025 +0300
-
-    add task id handling
-
-commit 74d63a8be4da34270a1c4db6b99c4a7eca9b99af
-Author: Roie Engelstein <roiee@campus.technion.ac.il>
-Date:   Mon Jun 16 18:59:56 2025 +0300
-
-    fix bug in SortedList::DeleteAllBlocks, fix prints in TaskManager
-
-commit cc1f00456bd11977296db7ffd844fafaea9afa20
-Author: Roie Engelstein <roiee@campus.technion.ac.il>
-Date:   Sat Jun 14 22:15:38 2025 +0300
-
-    remove friend statment from TaskManager.h. change apply, filter to accept func objects. change print all employyes and print by type to use existing functions
-
-commit 20d15eac418d527d540a1673fa2d2f3fd0dfa45f (arbel/TaskManager)
-Author: Roie Engelstein <roiee@campus.technion.ac.il>
-Date:   Fri Jun 13 00:19:38 2025 +0300
-
-    add Print methods to task manager. correct typo in SortedList::remove wwhere Block<T> temp isn't const
-
-commit 253016645c38b9961e6eb11ad168fe148ba93c2d (origin/ConstIterator, arbel/ConstIterator, ConstIterator)
-Author: arbeltadir8 <arbeltadir@gmail.com>
-Date:   Thu Jun 12 13:05:33 2025 +0300
-
-    fix bug assignTask function
-
-commit c184fa155c0f23f216f33c3e33f94b64430b282d
-Author: arbeltadir8 <arbeltadir@gmail.com>
-Date:   Thu Jun 12 13:00:42 2025 +0300
-
-    add bumpPriorityByType function
-
-commit b7a6586a3f0768f6921533884e5622020910d7cd
-Author: arbeltadir8 <arbeltadir@gmail.com>
-Date:   Thu Jun 12 11:56:49 2025 +0300
-
-    add completeTask function
-
-commit 1c73d538dc4c636b03e3b175c7366aa917482368
-Author: arbeltadir8 <arbeltadir@gmail.com>
-Date:   Thu Jun 12 10:22:58 2025 +0300
-
-    fix syntax errors and fix insert logic
-
-commit a60ff1a71729d7bccbd5e19621562c19db105d9a
-Author: Roie Engelstein <roiee@campus.technion.ac.il>
-Date:   Wed Jun 11 22:23:17 2025 +0300
-
-    add DeleteAllBlocks to SortedKist. reimplement operator= with ConstIterator
-
-commit f2521271ab431112962cb1e8f33a2b4f55aff8e5
-Author: Roie Engelstein <roiee@campus.technion.ac.il>
-Date:   Wed Jun 11 21:52:56 2025 +0300
-
-    fix Block, remove insert, apply/filter
-
-commit c5ae9212256ac7c3be137a1ad0def3e35483d181
-Author: Roie Engelstein <roiee@campus.technion.ac.il>
-Date:   Wed Jun 11 02:31:08 2025 +0300
-
-    fix compilation some error. still need to fix comparison operators when in insert, remove in SortedList
-
-commit 2a2efc9b02fa7c6c697277d5eb105177fc11592e
-Author: Roie Engelstein <roiee@campus.technion.ac.il>
-Date:   Wed Jun 11 00:36:30 2025 +0300
-
-    change apply to use Iterator
-
-commit c902f64ca2eecd81127a88487bb858d5123b3f6c
-Author: Roie Engelstein <roiee@campus.technion.ac.il>
-Date:   Wed Jun 11 00:26:33 2025 +0300
-
-    Move Block to SortedList (nested class). change insert, filter to use ConstIterator. Change structure of Block to Contain pointer to prev. change remove to use preve
-
-commit 4c4c886d8f68ab9e0625644a1b514180693e1e46 (arbel/main)
-Author: arbeltadir8 <arbeltadir@gmail.com>
-Date:   Tue Jun 10 09:48:12 2025 +0300
-
-    add SortedList remove function
-
-commit 54884e745225f8331ebe9b8f63d8d33fb046f284
-Author: arbeltadir8 <arbeltadir@gmail.com>
-Date:   Tue Jun 10 09:29:40 2025 +0300
-
-    add apply function
-
-commit e72475736e342444a9f7cd4f76c2b48aed7ed675
-Author: Roie Engelstein <roiee@campus.technion.ac.il>
-Date:   Tue Jun 10 00:02:03 2025 +0300
-
-    add SortedList begin & end mend structor of ConstIterator, fix some syntax errors
-
-commit 2bb5bd5c66b18766d09a8a64538c499e5d01108d
-Author: Roie Engelstein <roiee@campus.technion.ac.il>
-Date:   Mon Jun 9 23:42:58 2025 +0300
-
-    add ConstIterator and needed operators. fix some syntax errors
-
-commit 36bba423e15d73d442ee7d669079354224102df8
-Author: arbeltadir8 <arbeltadir@gmail.com>
-Date:   Mon Jun 9 22:18:13 2025 +0300
-
-    add SortedList operator= and filter function
-
-commit 7a8f3e8a58e63ebdedb9fd042b682304751bba89
-Author: arbeltadir8 <arbeltadir@gmail.com>
-Date:   Mon Jun 9 09:29:03 2025 +0300
-
-    operator=
-
-commit 80cf773523122fbd4a7f8d1c0efef07f434ee9c1
-Author: arbeltadir8 <arbeltadir@gmail.com>
-Date:   Mon Jun 9 08:57:17 2025 +0300
-
-    add SortedList d'tor and Block operator <=
-
-commit 44451086eacd52eb96688ce5ffdd484c963328d3
-Author: arbeltadir8 <arbeltadir@gmail.com>
-Date:   Mon Jun 9 08:19:19 2025 +0300
-
-    add block class
-
-commit d574ed91189f2e4bd2f8869d7fe4ffc909f576ec
-Author: Ron Raphaeli <102682845+ronraphaeli@users.noreply.github.com>
-Date:   Tue Jun 3 19:16:50 2025 +0300
-
-    Add files via upload
+*   commit fff041f25cd9f70f6692390e5be391410dac1bf2
+|\  Merge: d404c07 3a17652
+| | Author: Roie Engelstein <roiee@campus.technion.ac.il>
+| | Date:   Wed Jun 18 18:45:42 2025 +0300
+| | 
+| |     resolve conflicts before merging
+| | 
+| * commit 3a176527ca000069ea95606a1b03cf26427289a9
+| | Author: arbeltadir8 <arbeltadir@gmail.com>
+| | Date:   Tue Jun 17 19:35:32 2025 +0300
+| | 
+| |     add log.txt
+| | 
+| |  log.txt | 155 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+| |  1 file changed, 155 insertions(+)
+| | 
+| * commit 7f146aff86d17ca2f7ed69b0ef4398f3902a0ee1
+| | Author: arbeltadir8 <arbeltadir@gmail.com>
+| | Date:   Tue Jun 17 19:33:57 2025 +0300
+| | 
+| |     add dry part
+| | 
+| |  dry.pdf | Bin 0 -> 51615 bytes
+| |  1 file changed, 0 insertions(+), 0 deletions(-)
+| | 
+| * commit 42d1a52c4f98b5e9e24befa41885bb69235b163e
+| | Author: arbeltadir8 <arbeltadir@gmail.com>
+| | Date:   Tue Jun 17 19:28:16 2025 +0300
+| | 
+| |     romved untracked files
+| | 
+| |  .gitignore           |   4 +
+| |  .gitmodules          |   6 -
+| |  MatamGenericTester   |   1 -
+| |  README.md            |   6 -
+| |  TechnionMatam        |   1 -
+| |  main.cpp             | 531 -----------------------------------------------
+| |  tests/test1.expected |   3 -
+| |  tests/test2.expected |   3 -
+| |  tests/test3.expected |  30 ---
+| |  tests/test4.expected |   3 -
+| |  tests/test5.expected |   3 -
+| |  tests/test6.expected |  15 --
+| |  12 files changed, 4 insertions(+), 602 deletions(-)
+| | 
+* | commit d404c07e651b91496238d54e86121220cd728865
+| | Author: Roie Engelstein <roiee@campus.technion.ac.il>
+| | Date:   Wed Jun 18 18:15:13 2025 +0300
+| | 
+| |     Make operator= in List error safe. change behavior of TaskManager in edge cases of BumpPriority and CompleteTask
+| | 
+| |  SortedList.h    | 22 ++++++++++++++++------
+| |  TaskManager.cpp |  5 ++++-
+| |  2 files changed, 20 insertions(+), 7 deletions(-)
+| |   
+| | * commit 567ef5ac75231e26fa40b378cbfa1acdd9e6306f
+| | | Author: arbeltadir8 <arbeltadir@gmail.com>
+| | | Date:   Tue Jun 17 19:13:02 2025 +0300
+| | | 
+| | |     add dry file
+| | | 
+| | |  dry.pdf | Bin 0 -> 51615 bytes
+| | |  1 file changed, 0 insertions(+), 0 deletions(-)
+| | | 
+| | * commit fb5b390be02c1fe4a6401cb3ae70e0702f6cc10b
+| | | Author: arbeltadir8 <arbeltadir@gmail.com>
+| | | Date:   Tue Jun 17 19:11:20 2025 +0300
+| | | 
+| | |     remove ignored files from repo
+| | | 
+| | |  .gitmodules | 6 ------
+| | |  README.md   | 6 ------
+| | |  2 files changed, 12 deletions(-)
+| | | 
+| | * commit 8814281a062605a7027973680075ed71b5d814e2
+| | | Author: arbeltadir8 <arbeltadir@gmail.com>
+| | | Date:   Tue Jun 17 19:10:07 2025 +0300
+| | | 
+| | |     remove ignored files from repo
+| | | 
+| | |  MatamGenericTester   |  1 -
+| | |  TechnionMatam        |  1 -
+| | |  tests/test1.expected |  3 ---
+| | |  tests/test2.expected |  3 ---
+| | |  tests/test3.expected | 30 ------------------------------
+| | |  tests/test4.expected |  3 ---
+| | |  tests/test5.expected |  3 ---
+| | |  tests/test6.expected | 15 ---------------
+| | |  8 files changed, 59 deletions(-)
+| | | 
+| | * commit 744479b9d480845464f45cbd35474bccb7d4fd4a
+| | | Author: arbeltadir8 <arbeltadir@gmail.com>
+| | | Date:   Tue Jun 17 19:07:17 2025 +0300
+| | | 
+| | |     update .gitignore
+| | | 
+| | |  .gitignore | 3 +++
+| | |  1 file changed, 3 insertions(+)
+| | |   
+| | *   commit 753c3533bef9e4b381ad7449bec7a063b34ea19d
+| | |\  Merge: f060033 c42aaab
+| | |/  Author: arbeltadir8 <arbeltadir@gmail.com>
+| |/|   Date:   Tue Jun 17 19:03:20 2025 +0300
+| | |   
+| | |       Merge branch 'TaskManager'
+| | | 
+| * | commit c42aaab39e9a55054ef41c16ef36cb23e31fc516
+| | | Author: arbeltadir8 <arbeltadir@gmail.com>
+| | | Date:   Tue Jun 17 18:55:11 2025 +0300
+| | | 
+| | |     fix operator=
+| | | 
+| | |  SortedList.h    | 38 +++++++++++++++------------
+| | |  TaskManager.cpp | 71 ++++++++++++++++++++++-----------------------------
+| | |  2 files changed, 52 insertions(+), 57 deletions(-)
+| | | 
+| * | commit aab02c2939fef2f1a7650410b4ff45d7f692d456
+|/ /  Author: arbeltadir8 <arbeltadir@gmail.com>
+| |   Date:   Tue Jun 17 18:42:13 2025 +0300
+| |   
+| |       add gitignore
+| |   
+| |    .gitignore         | 32 ++++++++++++++++++++++++++++++++
+| |    .gitmodules        |  6 ++++++
+| |    MatamGenericTester |  1 +
+| |    TechnionMatam      |  1 +
+| |    4 files changed, 40 insertions(+)
+| | 
+* | commit 1eeaf9d9f305b88165949015567aa2b26d0132d3
+| | Author: Roie Engelstein <roiee@campus.technion.ac.il>
+| | Date:   Mon Jun 16 19:26:59 2025 +0300
+| | 
+| |     add task id handling
+| | 
+| |  TaskManager.cpp | 25 ++++++++++++++++++-------
+| |  TaskManager.h   |  1 +
+| |  2 files changed, 19 insertions(+), 7 deletions(-)
+| | 
+* | commit 74d63a8be4da34270a1c4db6b99c4a7eca9b99af
+| | Author: Roie Engelstein <roiee@campus.technion.ac.il>
+| | Date:   Mon Jun 16 18:59:56 2025 +0300
+| | 
+| |     fix bug in SortedList::DeleteAllBlocks, fix prints in TaskManager
+| | 
+| |  SortedList.h    | 19 ++++++++++---------
+| |  TaskManager.cpp | 15 ++++++++-------
+| |  2 files changed, 18 insertions(+), 16 deletions(-)
+| | 
+* | commit cc1f00456bd11977296db7ffd844fafaea9afa20
+| | Author: Roie Engelstein <roiee@campus.technion.ac.il>
+| | Date:   Sat Jun 14 22:15:38 2025 +0300
+| | 
+| |     remove friend statment from TaskManager.h. change apply, filter to accept func objects. change print all employyes and print by type to use existing functions
+| | 
+| |  SortedList.h    | 16 ++++++++++------
+| |  TaskManager.cpp | 24 +++++++++++++++---------
+| |  TaskManager.h   |  1 -
+| |  3 files changed, 25 insertions(+), 16 deletions(-)
+| | 
+* | commit 20d15eac418d527d540a1673fa2d2f3fd0dfa45f
+| | Author: Roie Engelstein <roiee@campus.technion.ac.il>
+| | Date:   Fri Jun 13 00:19:38 2025 +0300
+| | 
+| |     add Print methods to task manager. correct typo in SortedList::remove wwhere Block<T> temp isn't const
+| | 
+| |  SortedList.h    |  4 ++--
+| |  TaskManager.cpp | 48 ++++++++++++++++++++++++++++++++++++++++++++++++
+| |  2 files changed, 50 insertions(+), 2 deletions(-)
+| | 
+* | commit 253016645c38b9961e6eb11ad168fe148ba93c2d
+| | Author: arbeltadir8 <arbeltadir@gmail.com>
+| | Date:   Thu Jun 12 13:05:33 2025 +0300
+| | 
+| |     fix bug assignTask function
+| | 
+| |  TaskManager.cpp | 4 ++--
+| |  1 file changed, 2 insertions(+), 2 deletions(-)
+| | 
+* | commit c184fa155c0f23f216f33c3e33f94b64430b282d
+| | Author: arbeltadir8 <arbeltadir@gmail.com>
+| | Date:   Thu Jun 12 13:00:42 2025 +0300
+| | 
+| |     add bumpPriorityByType function
+| | 
+| |  TaskManager.cpp | 28 ++++++++++++++++++++++------
+| |  TaskManager.h   |  2 ++
+| |  2 files changed, 24 insertions(+), 6 deletions(-)
+| | 
+* | commit b7a6586a3f0768f6921533884e5622020910d7cd
+| | Author: arbeltadir8 <arbeltadir@gmail.com>
+| | Date:   Thu Jun 12 11:56:49 2025 +0300
+| | 
+| |     add completeTask function
+| | 
+| |  TaskManager.cpp |  59 ++++++++++++++++++++++++
+| |  TaskManager.h   | 129 +++++++++++++++++++++++++++-------------------------
+| |  2 files changed, 127 insertions(+), 61 deletions(-)
+| | 
+* | commit 1c73d538dc4c636b03e3b175c7366aa917482368
+| | Author: arbeltadir8 <arbeltadir@gmail.com>
+| | Date:   Thu Jun 12 10:22:58 2025 +0300
+| | 
+| |     fix syntax errors and fix insert logic
+| | 
+| |  SortedList.h | 128 ++++++++++++++++---------------------------------------
+| |  1 file changed, 36 insertions(+), 92 deletions(-)
+| | 
+* | commit a60ff1a71729d7bccbd5e19621562c19db105d9a
+| | Author: Roie Engelstein <roiee@campus.technion.ac.il>
+| | Date:   Wed Jun 11 22:23:17 2025 +0300
+| | 
+| |     add DeleteAllBlocks to SortedKist. reimplement operator= with ConstIterator
+| | 
+| |  SortedList.h | 54 ++++++++++++++++++++++++++++++------------------------
+| |  1 file changed, 30 insertions(+), 24 deletions(-)
+| | 
+* | commit f2521271ab431112962cb1e8f33a2b4f55aff8e5
+| | Author: Roie Engelstein <roiee@campus.technion.ac.il>
+| | Date:   Wed Jun 11 21:52:56 2025 +0300
+| | 
+| |     fix Block, remove insert, apply/filter
+| | 
+| |  SortedList.h | 183 ++++++++++++++++++++++++-------------------------------
+| |  1 file changed, 78 insertions(+), 105 deletions(-)
+| | 
+* | commit c5ae9212256ac7c3be137a1ad0def3e35483d181
+| | Author: Roie Engelstein <roiee@campus.technion.ac.il>
+| | Date:   Wed Jun 11 02:31:08 2025 +0300
+| | 
+| |     fix compilation some error. still need to fix comparison operators when in insert, remove in SortedList
+| | 
+| |  SortedList.h | 139 ++++++++++++++++++++++++++++++++-----------------------
+| |  1 file changed, 82 insertions(+), 57 deletions(-)
+| | 
+* | commit 2a2efc9b02fa7c6c697277d5eb105177fc11592e
+| | Author: Roie Engelstein <roiee@campus.technion.ac.il>
+| | Date:   Wed Jun 11 00:36:30 2025 +0300
+| | 
+| |     change apply to use Iterator
+| | 
+| |  SortedList.h | 17 ++++++++++++-----
+| |  1 file changed, 12 insertions(+), 5 deletions(-)
+| | 
+* | commit c902f64ca2eecd81127a88487bb858d5123b3f6c
+| | Author: Roie Engelstein <roiee@campus.technion.ac.il>
+| | Date:   Wed Jun 11 00:26:33 2025 +0300
+| | 
+| |     Move Block to SortedList (nested class). change insert, filter to use ConstIterator. Change structure of Block to Contain pointer to prev. change remove to use preve
+| | 
+| |  SortedList.h | 248 +++++++++++++++++++++++++++++++++----------------------
+| |  1 file changed, 149 insertions(+), 99 deletions(-)
+| | 
+| * commit f060033e00caf5c0ab9f70a513032f38028330b6
+|/  Author: arbeltadir8 <arbeltadir@gmail.com>
+|   Date:   Thu Jun 12 09:10:40 2025 +0300
+|   
+|       add to remove nullptr case
+|   
+|    SortedList.h | 4 ++++
+|    1 file changed, 4 insertions(+)
+| 
+* commit 4c4c886d8f68ab9e0625644a1b514180693e1e46
+| Author: arbeltadir8 <arbeltadir@gmail.com>
+| Date:   Tue Jun 10 09:48:12 2025 +0300
+| 
+|     add SortedList remove function
+| 
+|  SortedList.h | 31 ++++++++++++++++++++++++++++++-
+|  1 file changed, 30 insertions(+), 1 deletion(-)
+| 
+* commit 54884e745225f8331ebe9b8f63d8d33fb046f284
+| Author: arbeltadir8 <arbeltadir@gmail.com>
+| Date:   Tue Jun 10 09:29:40 2025 +0300
+| 
+|     add apply function
+| 
+|  SortedList.h | 81 +++++++++++++++++++++++++++++++++++++---------------------
+|  1 file changed, 52 insertions(+), 29 deletions(-)
+| 
+* commit e72475736e342444a9f7cd4f76c2b48aed7ed675
+| Author: Roie Engelstein <roiee@campus.technion.ac.il>
+| Date:   Tue Jun 10 00:02:03 2025 +0300
+| 
+|     add SortedList begin & end mend structor of ConstIterator, fix some syntax errors
+| 
+|  SortedList.h | 24 ++++++++++++++++++++----
+|  1 file changed, 20 insertions(+), 4 deletions(-)
+| 
+* commit 2bb5bd5c66b18766d09a8a64538c499e5d01108d
+| Author: Roie Engelstein <roiee@campus.technion.ac.il>
+| Date:   Mon Jun 9 23:42:58 2025 +0300
+| 
+|     add ConstIterator and needed operators. fix some syntax errors
+| 
+|  SortedList.h | 53 ++++++++++++++++++++++++++++++++++++++++++++++-------
+|  1 file changed, 46 insertions(+), 7 deletions(-)
+| 
+* commit 36bba423e15d73d442ee7d669079354224102df8
+| Author: arbeltadir8 <arbeltadir@gmail.com>
+| Date:   Mon Jun 9 22:18:13 2025 +0300
+| 
+|     add SortedList operator= and filter function
+| 
+|  SortedList.h | 60 +++++++++++++++++++++++++++++++++++++++++++++++-----------
+|  1 file changed, 49 insertions(+), 11 deletions(-)
+| 
+* commit 7a8f3e8a58e63ebdedb9fd042b682304751bba89
+| Author: arbeltadir8 <arbeltadir@gmail.com>
+| Date:   Mon Jun 9 09:29:03 2025 +0300
+| 
+|     operator=
+| 
+|  SortedList.h | 42 ++++++++++++++++++++++++++++++++++++++----
+|  1 file changed, 38 insertions(+), 4 deletions(-)
+| 
+* commit 80cf773523122fbd4a7f8d1c0efef07f434ee9c1
+| Author: arbeltadir8 <arbeltadir@gmail.com>
+| Date:   Mon Jun 9 08:57:17 2025 +0300
+| 
+|     add SortedList d'tor and Block operator <=
+| 
+|  SortedList.h | 56 ++++++++++++++++++++++++++++++++++++++++----------------
+|  1 file changed, 40 insertions(+), 16 deletions(-)
+| 
+* commit 44451086eacd52eb96688ce5ffdd484c963328d3
+| Author: arbeltadir8 <arbeltadir@gmail.com>
+| Date:   Mon Jun 9 08:19:19 2025 +0300
+| 
+|     add block class
+| 
+|  SortedList.h | 139 ++++++++++++++++++++++++++++++++++++++++-----------------
+|  1 file changed, 99 insertions(+), 40 deletions(-)
+| 
+* commit d574ed91189f2e4bd2f8869d7fe4ffc909f576ec
+  Author: Ron Raphaeli <102682845+ronraphaeli@users.noreply.github.com>
+  Date:   Tue Jun 3 19:16:50 2025 +0300
+  
+      Add files via upload
+  
+   Person.cpp           |  51 +++++
+   Person.h             |  79 ++++++++
+   README.md            |   6 +
+   SortedList.h         |  57 ++++++
+   Task.cpp             |  86 ++++++++
+   Task.h               | 115 +++++++++++
+   TaskManager.h        |  75 +++++++
+   main.cpp             | 531 +++++++++++++++++++++++++++++++++++++++++++++++++
+   tests/test1.expected |   3 +
+   tests/test2.expected |   3 +
+   tests/test3.expected |  30 +++
+   tests/test4.expected |   3 +
+   tests/test5.expected |   3 +
+   tests/test6.expected |  15 ++
+   14 files changed, 1057 insertions(+)
