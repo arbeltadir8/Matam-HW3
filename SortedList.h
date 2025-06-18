@@ -79,7 +79,7 @@ namespace mtm{
         SortedList<T>& operator=(const SortedList& toCopy);
         template <class Filter>
         SortedList<T> filter(Filter f) const;
-        template<class Modify>
+        template <class Modify>
         SortedList<T> apply(Modify m) const;
     };
 
@@ -170,6 +170,8 @@ namespace mtm{
     template <class T>
     SortedList<T>::~SortedList() {
         DeleteAllBlocks();
+        this->head = nullptr;
+        this->Length = 0;
     }
 
     template <class T>
@@ -260,7 +262,7 @@ namespace mtm{
 
     template <class T>
     template <class Modify>
-    SortedList<T> SortedList<T>::apply(Modify m) const{
+    SortedList<T> SortedList<T>::apply(Modify m) const {
         SortedList<T> newList;
         for (const T& element : *this) {
             newList.insert(m(element));
