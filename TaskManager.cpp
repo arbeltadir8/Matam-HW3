@@ -45,15 +45,18 @@ void TaskManager::completeTask(const string& personName) {
         if (workers[i].getName() == personName) {
             try {
                 workers[i].completeTask();
+                return;
             }
             catch (std::runtime_error&) {
-                return;
+                throw;
             }
         }
     }
 }
 
 void TaskManager::bumpPriorityByType(TaskType type, int priority) {
+    if (priority <= 0)
+        return;
     for (Person& worker : workers)
     {
         worker.setTasks(worker.getTasks()

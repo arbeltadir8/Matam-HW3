@@ -198,13 +198,23 @@ namespace mtm{
             return *this;
         }
 
-        DeleteAllBlocks();
-
-        this->Length = 0;
-
-        for (const T t : toCopy) {
-            insert(t);
+        SortedList<T> temp;
+        try
+        {
+            for (const T &t : toCopy) {
+                temp.insert(t);
+            }
         }
+        catch (...)
+        {
+            temp.DeleteAllBlocks();
+            throw;
+        }
+
+        DeleteAllBlocks();
+        head = temp.head;
+        this->Length = temp.Length;
+        temp.head = nullptr;
 
         return *this;
     }
